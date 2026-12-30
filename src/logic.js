@@ -1,6 +1,6 @@
 // Aturan main. Tidak menyentuh DOM, jadi bisa disimulasikan di Node.
 export const HARI = 120;        // detik nyata untuk 24 jam game (1 jam = 5 detik)
-const JAM_BUKA = 6;      // warung buka jam 06.00
+const JAM_BUKA = 0;      // hari dimulai jam 00.00
 export const SLOT = 4;          // jumlah pembeli yang muat di depan warung
 export const STOK_MAKS = 10;
 export const PANGGANG = { lama: 4, porsi: 5 };
@@ -63,7 +63,7 @@ export const PANGKAT = [
 // Tiga kejadian acak per hari, masing-masing 12 detik. Flash sale selalu muncul sekali.
 export const KEJADIAN = {
   flash:   { nama: 'Flash sale! Omzet ×1,5' },
-  hujan:   { nama: 'Hujan! Tip ×3, sabar turun' },
+  hujan:   { nama: 'Hujan! Tip ×3, pembeli cepat bete' },
   vlogger: { nama: 'Ada food vlogger! Bonus kombo ×2' },
   arang:   { nama: 'Arang membara! Panggang ×2' },
 };
@@ -82,7 +82,7 @@ export const jamGame = t => (JAM_BUKA + t / HARI * 24) % 24;
 const jeda = jam =>            // rata-rata detik antar pembeli
   jam >= 11 && jam < 14 ? 3.1 :
   jam >= 17 && jam < 21 ? 2.7 :
-  jam >= 6 && jam < 10 ? 6.5 : 4.8;
+  jam < 6 ? 6.5 : 4.8;
 
 export const hitung = arr => arr.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {});
 export function selisih(pesanan, kotak) {   // jumlah item yang kurang + yang kelebihan
