@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Seilakan Menikmati</title>
+<meta name="claude:search" content="Game web 2D berjualan sei sapi khas Kupang dalam bahasa Indonesia. Pemain menerima pesanan driver ojol dan pembeli biasa, menyusun mangkuk nasi, memanggang sei sapi dan sei ayam, dan mengejar omzet dan rating selama 24 jam game atau dua menit. Tampilannya warung malam merah kuning bermotif tenun ikat. Genre: cooking game, time management, mirip Overcooked atau Diner Dash.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5c0f1a">
+<meta name="description" content="Jaga warung sei selama 24 jam. Terima pesanan ojol, susun mangkuk, kejar omzet dan rating. Satu hari cuma dua menit!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seilakan Menikmati">
+<meta property="og:description" content="Jaga warung sei selama 24 jam. Berapa omzet kamu dalam dua menit?">
+<meta property="og:url" content="%VITE_PUBLIC_URL%">
+<meta property="og:image" content="%VITE_PUBLIC_URL%/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@500;700;800&display=swap">
+</head>
+<body>
+<main id="game">
+  <header>
+    <div class="jam"><b id="jam">06.00</b><i><s id="hari"></s></i></div>
+    <div class="angka"><small>Omzet</small><b id="omzet">Rp 0 rb</b></div>
+    <div class="angka"><small>Rating</small><b id="rating">★ -</b></div>
+    <div class="angka"><small>Kombo</small><b id="kombo">0</b></div>
+    <button id="suara" class="bulat" aria-label="Suara" aria-pressed="true"></button>
+    <button id="jeda" class="bulat" aria-label="Jeda"></button>
+  </header>
+
+  <section id="warung" aria-label="Pembeli">
+    <div id="langit"><div id="surya"></div><div id="kota"></div></div>
+    <div id="hujan"></div>
+    <div id="terpal"></div>
+    <div id="kejadian"><i></i><b></b></div>
+    <div id="antre"></div>
+    <div id="meja"></div>
+    <p id="kabar" role="status"></p>
+  </section>
+
+  <section id="saji" aria-label="Mangkuk"></section>
+  <section id="kerja">
+    <article id="struk" aria-label="Pesanan aktif"></article>
+    <div id="bahan" aria-label="Bahan"></div>
+    <div id="bawah"><div id="arang" aria-label="Panggangan"></div><button id="serah">Serahkan <kbd>Spasi</kbd></button></div>
+  </section>
+</main>
+
+<div id="layar" class="layar"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
