@@ -166,7 +166,8 @@ function segarkan() { tangani(); gambarAntrean(); gambarDapur(); gambarWaktu(); 
 
 function bingkai(now) {
   if (!main) return;
-  const dt = Math.min(.1, (now - akhir) / 1000); akhir = now;
+  // Waktu frame pertama bisa sedikit lebih awal dari saat tombol ditekan, jadi jangan sampai minus.
+  const dt = Math.min(.1, Math.max(0, (now - akhir) / 1000)); akhir = now;
   maju(g, dt);
   if (tangani()) gambarDapur();
   gambarAntrean(); gambarWaktu();
