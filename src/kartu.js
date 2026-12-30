@@ -33,7 +33,7 @@ export async function buatKartu(g) {
     x.fillStyle = i % 2 ? '#fff3dc' : '#e8481f';
     x.fillRect(i * 120, 0, 120, 50); x.beginPath(); x.arc(i * 120 + 60, 50, 60, 0, Math.PI); x.fill();
   }
-  tulis('Seilakan Menikmati', 540, 218, 98, '#5c0f1a');
+  tulis('Pesen Bang', 540, 222, 124, '#5c0f1a');
   orang.forEach((im, i) => { const s = i === 0 ? 400 : 330; x.drawImage(im, [540, 235, 845][i] - s / 2, 626 - s, s, s); });
   if (orang[0]) x.drawImage(orang[0], 340, 226, 400, 400);
   for (let i = 0; i < 12; i++) { x.drawImage(ikat, i * 90, 620, 90, 60); x.drawImage(ikat, i * 90, H - 60, 90, 60); }

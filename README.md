@@ -1,4 +1,4 @@
-# Seilakan Menikmati
+# Pesen Bang
 
 Game web 2D berjualan sei. Vite + JavaScript biasa, tanpa framework.
 

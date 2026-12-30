@@ -232,7 +232,7 @@ function jedakan() {
 }
 function beranda() {
   const rekor = simpan.baca('sei-rekor-omzet');
-  layar(`<div class="judul"><div><h1>Seilakan Menikmati</h1><p>Jaga warung sei sapi selama 24 jam. Satu hari di game cuma dua menit, dan driver ojol nggak suka menunggu. Awas flash sale dan kejutan lainnya.</p>
+  layar(`<div class="judul"><div><h1>Pesen Bang</h1><p>Jaga warung sei sapi selama 24 jam. Satu hari di game cuma dua menit, dan driver ojol nggak suka menunggu. Awas flash sale dan kejutan lainnya.</p>
     <div class="baris"><button class="utama" id="mulai">Buka warung</button>${rekor ? `<b>Rekor omzet: ${rp(+rekor)}</b>` : ''}</div></div>
     <div class="rombongan">${pembeliSvg('NgojekFood', 0, 0)}${pembeliSvg('Ibu kos', 2, 0)}${pembeliSvg('SopoFood', 1, 1)}</div></div>
     <ul class="cara">
@@ -249,7 +249,7 @@ async function tutup() {
   if (rekor) simpan.tulis('sei-rekor-omzet', g.omzet);
   const naik = PANGKAT[PANGKAT.indexOf(pk) - 1];
   const target = naik ? `Untuk jadi ${naik.nama}: omzet ${ringkas(naik.omzet)} dan rating ${koma(naik.rating)}.` : 'Ini pangkat tertinggi!';
-  const teks = `Aku ${pk.nama} di Seilakan Menikmati! Omzet ${rp(g.omzet)} sehari, rating ${koma(rating(g))}/5 dari ${g.dilayani} pesanan. Berani lawan?${ALAMAT ? ' ' + ALAMAT : ''}`;
+  const teks = `Aku ${pk.nama} di Pesen Bang! Omzet ${rp(g.omzet)} sehari, rating ${koma(rating(g))}/5 dari ${g.dilayani} pesanan. Berani lawan?${ALAMAT ? ' ' + ALAMAT : ''}`;
   layar(`<div class="hasil"><img id="kartu" alt="Kartu hasil: ${teks}"><div>
     <div><h2>${pk.nama}</h2><p>${pk.kata}${rekor ? ' Ini rekor omzet baru kamu!' : lama ? ` Rekor omzet kamu ${rp(lama)}.` : ''}</p><p class="target">${target}</p></div>
     <div class="baris"><button class="utama" id="bagi" hidden>Bagikan</button><button class="kedua" id="unduh" hidden>Simpan gambar</button><button class="kedua" id="salin">Salin teks</button><button class="kedua" id="lagi">Main lagi</button></div>
@@ -266,7 +266,7 @@ async function tutup() {
   try { kartu = await buatKartu(ini); } catch { return info('Kartu gagal dibuat. Kamu masih bisa menyalin teksnya.'); }
   if (g !== ini || !$('kartu')) return;
   $('kartu').src = kartu.url;
-  const nama = 'seilakan-menikmati.png', file = new File([kartu.blob], nama, { type: 'image/png' });
+  const nama = 'pesen-bang.png', file = new File([kartu.blob], nama, { type: 'image/png' });
   // Di dalam claude.ai, share dan unduh bawaan browser diblokir, jadi pakai fitur unduh dari sana.
   const claudeDl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : undefined;
   if (g !== ini || !$('unduh')) return;
