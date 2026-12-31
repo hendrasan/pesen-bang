@@ -10,31 +10,31 @@ export const PANGGANG = { lama: 4, porsi: 5 };
 export const BAHAN = {
   putih:  { nama: 'Nasi Putih', pendek: 'Nasi Putih' },
   jeruk:  { nama: 'Nasi Daun Jeruk', pendek: 'Daun Jeruk' },
-  luat:   { nama: 'Sambal Luat', pendek: 'Luat' },
-  matah:  { nama: 'Sambal Matah', pendek: 'Matah' },
-  sapi:   { nama: 'Sei Sapi Reguler', pendek: 'Sapi', daging: 'sapi', porsi: 1 },
-  sapiJ:  { nama: 'Sei Sapi Jumbo', pendek: 'Sapi Jumbo', daging: 'sapi', porsi: 2 },
-  ayam:   { nama: 'Sei Ayam Reguler', pendek: 'Ayam', daging: 'ayam', porsi: 1 },
-  ayamJ:  { nama: 'Sei Ayam Jumbo', pendek: 'Ayam Jumbo', daging: 'ayam', porsi: 2 },
+  luat:   { nama: 'Sambal Luat', pendek: 'Sambal Luat' },
+  matah:  { nama: 'Sambal Matah', pendek: 'Sambal Matah' },
+  sapi:   { nama: 'Sapi Reguler', pendek: 'Sapi', daging: 'sapi', porsi: 1 },
+  sapiJ:  { nama: 'Sapi Jumbo', pendek: 'Sapi Jumbo', daging: 'sapi', porsi: 2 },
+  ayam:   { nama: 'Ayam Reguler', pendek: 'Ayam', daging: 'ayam', porsi: 1 },
+  ayamJ:  { nama: 'Ayam Jumbo', pendek: 'Ayam Jumbo', daging: 'ayam', porsi: 2 },
   telur:  { nama: 'Telur Mata Sapi', pendek: 'Telur', harga: 6000 },
   roll:   { nama: 'Egg Roll', pendek: 'Egg Roll', harga: 5000 },
   teh:    { nama: 'Es Teh Sereh', pendek: 'Es Teh', harga: 8000 },
 };
-export const DAGING = { sapi: 'Sei sapi', ayam: 'Sei ayam' };
+export const DAGING = { sapi: 'Sapi', ayam: 'Ayam' };
 
 // 'nasi' dan 'sambal' diundi jadi salah satu variasinya saat pesanan dibuat.
 // `mulai` = detik ke berapa menu ini mulai muncul, supaya awal game lebih ringan.
 const MENU = [
-  { nama: 'Ricebox Sei Sapi Reguler',  harga: 51400, isi: ['nasi', 'sapi', 'sambal'], bobot: 3 },
-  { nama: 'Ricebox Sei Ayam Reguler',  harga: 38000, isi: ['nasi', 'ayam', 'sambal'], bobot: 2 },
+  { nama: 'Ricebox Sapi Reguler',  harga: 51400, isi: ['nasi', 'sapi', 'sambal'], bobot: 3 },
+  { nama: 'Ricebox Ayam Reguler',  harga: 38000, isi: ['nasi', 'ayam', 'sambal'], bobot: 2 },
   { nama: 'Paket Hemat Anak Kos',      harga: 22000, isi: ['nasi', 'telur', 'sambal'], bobot: 1 },
   { nama: 'Paket Ngemil Berdua',       harga: 26000, isi: ['roll', 'roll', 'teh', 'teh'], bobot: 1 },
-  { nama: 'Ricebox Sei Sapi Jumbo',    harga: 69000, isi: ['nasi', 'sapiJ', 'sambal'], bobot: 2, mulai: 10 },
-  { nama: 'Ricebox Sei Ayam Jumbo',    harga: 52000, isi: ['nasi', 'ayamJ', 'sambal'], bobot: 1, mulai: 10 },
-  { nama: 'B1G1 Sei Sapi x Sei Sapi',  harga: 70000, isi: ['nasi', 'nasi', 'sapi', 'sapi', 'sambal', 'sambal'], bobot: 3, mulai: 15 },
-  { nama: 'B1G1 Sei Sapi x Sei Ayam',  harga: 66000, isi: ['nasi', 'nasi', 'sapi', 'ayam', 'sambal', 'sambal'], bobot: 2, mulai: 25 },
-  { nama: 'Superbox Sei Sapi',         harga: 64000, isi: ['nasi', 'sapi', 'telur', 'sambal', 'teh'], bobot: 2, mulai: 15 },
-  { nama: 'Superbox Sei Ayam',         harga: 45000, isi: ['nasi', 'ayam', 'telur', 'sambal', 'teh', 'roll', 'roll'], bobot: 2, mulai: 25 },
+  { nama: 'Ricebox Sapi Jumbo',    harga: 69000, isi: ['nasi', 'sapiJ', 'sambal'], bobot: 2, mulai: 10 },
+  { nama: 'Ricebox Ayam Jumbo',    harga: 52000, isi: ['nasi', 'ayamJ', 'sambal'], bobot: 1, mulai: 10 },
+  { nama: 'B1G1 Sapi x Sapi',  harga: 70000, isi: ['nasi', 'nasi', 'sapi', 'sapi', 'sambal', 'sambal'], bobot: 3, mulai: 15 },
+  { nama: 'B1G1 Sapi x Ayam',  harga: 66000, isi: ['nasi', 'nasi', 'sapi', 'ayam', 'sambal', 'sambal'], bobot: 2, mulai: 25 },
+  { nama: 'Superbox Sapi',         harga: 64000, isi: ['nasi', 'sapi', 'telur', 'sambal', 'teh'], bobot: 2, mulai: 15 },
+  { nama: 'Superbox Ayam',         harga: 45000, isi: ['nasi', 'ayam', 'telur', 'sambal', 'teh', 'roll', 'roll'], bobot: 2, mulai: 25 },
 ];
 
 // Stat 0..1: sabar (rela nunggu), ribet (ganti pesanan), cerewet (ngajak ngobrol), dermawan (tip).
@@ -54,8 +54,8 @@ const OBROLAN_BIASA = ['Ini pedes nggak?', 'Buka sampai jam berapa?', 'Resep dar
 
 // Naik pangkat butuh omzet DAN rating.
 export const PANGKAT = [
-  { omzet: 1200000, rating: 4.5, nama: 'Sultan Sei Nusantara', kata: 'Cabang ke-100 tinggal tunggu waktu.' },
-  { omzet: 900000,  rating: 4,   nama: 'Juragan Sei',          kata: 'Driver ojol hafal nama kamu.' },
+  { omzet: 1200000, rating: 4.5, nama: 'Sultan Warung Nusantara', kata: 'Cabang ke-100 tinggal tunggu waktu.' },
+  { omzet: 900000,  rating: 4,   nama: 'Juragan Warung',          kata: 'Driver ojol hafal nama kamu.' },
   { omzet: 550000,  rating: 3.3, nama: 'Kepala Dapur',         kata: 'Asap ngebul, pesanan jalan terus.' },
   { omzet: 250000,  rating: 2.3, nama: 'Asisten Lapak',        kata: 'Sudah bisa dilepas jaga warung sendiri.' },
   { omzet: 0,       rating: 0,   nama: 'Tukang Kipas Arang',   kata: 'Semua juragan mulai dari sini.' },
@@ -96,7 +96,7 @@ export function buatGame(acak = Math.random) {
     stok: { sapi: 6, ayam: 5 }, panggang: null, jadwal: jadwalKejadian(acak), kejadian: null,
     omzet: 0, tip: 0,   // omzet sudah termasuk tip
     kombo: 0, komboMaks: 0,
-    dilayani: 0, kabur: 0, sempurna: 0, bintang: [], perMenu: {}, perPembeli: {},
+    dilayani: 0, kabur: 0, sempurna: 0, bintang: [], perMenu: {}, perPembeli: {}, ulasan: [],
     kabar: [], selesai: false,
   };
 }
@@ -138,7 +138,7 @@ function ubahPesanan(g, p) {
   });
   tukar('putih', 'jeruk', 'Eh, ganti 1 nasi daun jeruk dong'); tukar('jeruk', 'putih', 'Eh, ganti 1 nasi putih dong');
   tukar('luat', 'matah', 'Eh, ganti 1 sambal matah dong');     tukar('matah', 'luat', 'Eh, ganti 1 sambal luat dong');
-  tukar('sapi', 'sapiJ', 'Sei sapinya jadi jumbo ya', 17600); tukar('ayam', 'ayamJ', 'Sei ayamnya jadi jumbo ya', 14000);
+  tukar('sapi', 'sapiJ', 'Sapinya jadi jumbo ya', 17600); tukar('ayam', 'ayamJ', 'Ayamnya jadi jumbo ya', 14000);
   for (const k of ['telur', 'roll', 'teh']) opsi.push(() => {
     p.isi.push(k); p.harga += BAHAN[k].harga; p.baru = k; return `Tambah 1 ${BAHAN[k].nama.toLowerCase()} ya`;
   });
@@ -183,6 +183,7 @@ export function maju(g, dt) {
     p.umur += dt; p.sisa -= kini === 'hujan' ? dt * 1.2 : dt;
     if (p.sisa <= 0) {
       g.kabur++; g.kombo = 0; g.bintang.push(1);
+      catatUlasan(g, p, 1, p.diterima ? 'batal' : 'dicuekin');
       g.kabar.push({ jenis: 'kabur', slot: g.slot.indexOf(p) });
       pergi(g, p);
       continue;
@@ -259,6 +260,7 @@ export function serahkan(g) {
   g.omzet += h.bayar + h.tip; g.tip += h.tip;
   g.bintang.push(h.bintang);
   g.dilayani++;
+  catatUlasan(g, p, h.bintang, h.salah ? 'salah' : p.ramah < 0 ? 'jutek' : h.waktu < .35 ? 'lama' : h.flash ? 'flash' : p.ubahan ? 'ribet' : p.ramah > .2 ? 'ramah' : 'cepat');
   if (h.salah) g.kombo = 0;
   else { g.sempurna++; g.kombo++; g.komboMaks = Math.max(g.komboMaks, g.kombo); }
   g.perMenu[p.menu.nama] = (g.perMenu[p.menu.nama] || 0) + 1;
@@ -266,6 +268,37 @@ export function serahkan(g) {
   g.kabar.push({ jenis: 'serah', slot: g.slot.indexOf(p), ...h });
   pergi(g, p);
   return h;
+}
+
+// Komentar pembeli di halaman hasil. Alasannya diambil dari kejadian asli saat melayani.
+const KOMENTAR = {
+  dicuekin: ['Udah berdiri lama, disapa aja nggak.', 'Kirain warungnya tutup, nggak ada yang nengok.', 'Aku lambai-lambai dari depan, Abangnya sibuk sendiri.'],
+  batal: ['Pesanan udah diterima tapi nggak jadi-jadi. Aku tinggal.', 'Nunggu sampai lapar lagi, akhirnya batal.'],
+  salah: ['Isinya beda sama pesanan. Cek struk dulu, Bang.', 'Niatnya {menu}, yang datang malah kejutan.'],
+  jutek: ['Makanannya oke, tapi diajak ngobrol diem aja.', 'Abangnya fokus banget sampai lupa senyum.'],
+  lama: ['Enak sih, tapi nunggunya bikin deg-degan.', 'Pesanan bener, cuma agak lama ya.'],
+  flash: ['Dapat flash sale, pesanannya pas pula. Mantap!', 'Rebutan flash sale nggak sia-sia.'],
+  ribet: ['Aku ganti pesanan mendadak, tetap dibikinin. Sabar banget!', 'Maaf ya tadi berubah pikiran. Hasilnya pas kok!'],
+  ramah: ['Abangnya asyik diajak ngobrol, makanannya juga pas.', 'Datang buat makan, pulang nambah teman.'],
+  cepat: ['Baru pesan, eh udah jadi. Cepat banget!', '{menu} pas semua isinya. Besok pesan lagi!'],
+};
+function catatUlasan(g, p, bintang, alasan) {
+  g.ulasan.push({ nama: p.tipe.nama, id: p.id, bintang: Math.round(bintang), alasan, menu: p.menu.nama });
+}
+// Tiga ulasan: terbaik, tengah, dan terburuk hari itu, sebisa mungkin dengan pembeli dan alasan berbeda.
+export function pilihUlasan(g) {
+  const urut = [...g.ulasan].sort((a, b) => b.bintang - a.bintang), n = urut.length, pilih = [], kata = [];
+  for (const i of [0, n - 1, n >> 1]) {
+    const sisa = urut.filter(u => !pilih.includes(u));
+    if (!sisa.length) break;
+    const beda = (u, k) => pilih.every(q => q[k] !== u[k]);
+    const nilai = u => Math.abs(u.bintang - urut[i].bintang) * 4 + (beda(u, 'alasan') ? 0 : 2) + (beda(u, 'nama') ? 0 : 1);
+    const u = sisa.reduce((a, b) => nilai(b) < nilai(a) ? b : a);
+    const teks = undi(g, KOMENTAR[u.alasan].filter(k => !kata.includes(k)));
+    if (!teks) continue;
+    pilih.push(u); kata.push(teks);
+  }
+  return pilih.map((u, i) => ({ ...u, kata: kata[i].replace('{menu}', u.menu) })).sort((a, b) => b.bintang - a.bintang);
 }
 
 export const rating = g => g.bintang.length ? g.bintang.reduce((a, b) => a + b, 0) / g.bintang.length : 0;

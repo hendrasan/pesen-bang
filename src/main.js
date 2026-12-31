@@ -1,5 +1,5 @@
 import './style.css';
-import { HARI, SLOT, STOK_MAKS, PANGGANG, BAHAN, DAGING, PANGKAT, KEJADIAN, LAMA_KEJADIAN, pangkat, jamGame, hitung, selisih, buatGame, aktif, maju, tapPembeli, tambah, buang, panggang, serahkan, rating, terbanyak } from './logic.js';
+import { HARI, SLOT, STOK_MAKS, PANGGANG, BAHAN, DAGING, PANGKAT, KEJADIAN, LAMA_KEJADIAN, pangkat, jamGame, hitung, selisih, buatGame, aktif, maju, tapPembeli, tambah, buang, panggang, serahkan, rating, terbanyak, pilihUlasan } from './logic.js';
 import { svg, ikon, DI_MANGKUK, mangkukSvg, piringSvg, pembeliSvg, IKAT, dataUri } from './art.js';
 import { angka, koma, ringkas, ALAMAT, buatKartu } from './kartu.js';
 
@@ -233,14 +233,14 @@ function jedakan() {
 }
 function beranda() {
   const rekor = simpan.baca('sei-rekor-omzet');
-  layar(`<div class="judul"><div><h1>Pesen Bang</h1><p>Jaga warung sei sapi selama 24 jam. Satu hari di game cuma dua menit, dan driver ojol nggak suka menunggu. Awas flash sale dan kejutan lainnya.</p>
+  layar(`<div class="judul"><div><h1>Pesen Bang</h1><p>Jaga warung selama 24 jam. Satu hari di game cuma dua menit, dan driver ojol nggak suka menunggu. Awas flash sale dan kejutan lainnya.</p>
     <div class="baris"><button class="utama" id="mulai">Buka warung</button>${rekor ? `<b>Rekor omzet: ${rp(+rekor)}</b>` : ''}</div></div>
     <div class="rombongan">${pembeliSvg('NgojekFood', 0, 0)}${pembeliSvg('Ibu kos', 2, 0)}${pembeliSvg('SopoFood', 1, 1)}</div></div>
     <ul class="cara">
-      <li>${pembeliSvg('GrepFood', 1, 0)}<b>Terima</b>Tap pembeli. Makin cepat disapa, makin tinggi nilai ramahnya.</li>
-      <li>${ikon('jeruk')}<b>Susun</b>Tap bahan sesuai gambar di struk. Salah ambil? Tap mangkuknya.</li>
-      <li>${ikon('sapi')}<b>Panggang</b>Stok sei terbatas, dan jumbo makan dua porsi. Panggang sebelum habis.</li>
-      <li>${ikon('teh')}<b>Serahkan</b>Pesanan bisa berubah mendadak, tandanya struk berkedip oranye.</li>
+      <li>${pembeliSvg('GrepFood', 1, 0)}<b>Terima</b><span>Tap pembeli. Makin cepat disapa, makin tinggi nilai ramahnya.</span></li>
+      <li>${ikon('jeruk')}<b>Susun</b><span>Tap bahan sesuai gambar di struk. Salah ambil? Tap mangkuknya.</span></li>
+      <li>${ikon('sapi')}<b>Panggang</b><span>Stok daging terbatas, dan jumbo makan dua porsi. Panggang sebelum habis.</span></li>
+      <li>${ikon('teh')}<b>Serahkan</b><span>Pesanan bisa berubah mendadak, tandanya struk berkedip oranye.</span></li>
     </ul>`);
   $('mulai').onclick = mulai;
 }
@@ -250,12 +250,14 @@ async function tutup() {
   if (rekor) simpan.tulis('sei-rekor-omzet', g.omzet);
   const naik = PANGKAT[PANGKAT.indexOf(pk) - 1];
   const target = naik ? `Untuk jadi ${naik.nama}: omzet ${ringkas(naik.omzet)} dan rating ${koma(naik.rating)}.` : 'Ini pangkat tertinggi!';
+  const ulasan = pilihUlasan(g);
   const teks = `Aku ${pk.nama} di Pesen Bang! Omzet ${rp(g.omzet)} sehari, rating ${koma(rating(g))}/5 dari ${g.dilayani} pesanan. Berani lawan?${ALAMAT ? ' ' + ALAMAT : ''}`;
   layar(`<div class="hasil"><img id="kartu" alt="Kartu hasil: ${teks}"><div>
     <div><h2>${pk.nama}</h2><p>${pk.kata}${rekor ? ' Ini rekor omzet baru kamu!' : lama ? ` Rekor omzet kamu ${rp(lama)}.` : ''}</p><p class="target">${target}</p></div>
     <div class="baris"><button class="utama" id="bagi" hidden>Bagikan</button><button class="kedua" id="unduh" hidden>Simpan gambar</button><button class="kedua" id="salin">Salin teks</button><button class="kedua" id="lagi">Main lagi</button></div>
     <p id="info" role="status">Tekan lama atau klik kanan kartu untuk menyimpannya.</p>
-    <dl>${[['Omzet', rp(g.omzet)], ['Rating', `★ ${koma(rating(g))} dari 5`], ['Tip', rp(g.tip)], ['Pesanan pas', `${g.sempurna} dari ${g.dilayani}`], ['Pembeli batal', g.kabur], ['Menu terlaris', terbanyak(g.perMenu)], ['Pelanggan setia', terbanyak(g.perPembeli)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div>`);
+    <dl>${[['Omzet', rp(g.omzet)], ['Rating', `★ ${koma(rating(g))} dari 5`], ['Tip', rp(g.tip)], ['Pesanan pas', `${g.sempurna} dari ${g.dilayani}`], ['Pembeli batal', g.kabur], ['Menu terlaris', terbanyak(g.perMenu)], ['Pelanggan setia', terbanyak(g.perPembeli)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div>
+    ${ulasan.length ? `<section class="ulasan"><h3>Kata pembeli hari ini</h3><ul>${ulasan.map(u => `<li>${pembeliSvg(u.nama, u.id, u.bintang >= 4 ? 0 : u.bintang === 3 ? 1 : 2)}<div><b>${u.nama}</b> <i role="img" aria-label="${u.bintang} dari 5 bintang">${'★'.repeat(u.bintang)}<s>${'★'.repeat(5 - u.bintang)}</s></i><p>${u.kata}</p></div></li>`).join('')}</ul></section>` : ''}`);
   $('lagi').onclick = mulai;
   $('layar').inert = true; setTimeout(() => $('layar').inert = false, 600);   // cegah salah tap saat waktu habis
   const info = s => { if ($('info')) $('info').textContent = s; };

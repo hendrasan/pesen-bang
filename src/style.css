@@ -121,19 +121,25 @@ em{font-style:normal}
 .judul>div:first-child{display:grid;gap:14px;align-content:center;align-self:center}
 .rombongan{display:flex;justify-content:center;align-items:flex-end;height:clamp(150px,34vh,300px);border-bottom:8px solid var(--kuning)}
 .rombongan svg{width:42%;margin:0 -5%;flex:none}
-.cara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
-.cara li{font-size:15px}.cara svg{width:56px;height:56px;margin-bottom:6px}
+.cara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:10px 0 0;padding:0;list-style:none}
+.cara li{display:grid;gap:10px;align-content:start;font-size:15px;line-height:1.5}.cara svg{width:56px;height:56px}
 .cara b{display:block;font:400 19px/1.1 var(--judul);color:var(--kuning)}
 .hasil{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:center}
 .hasil img{width:100%;display:block;border-radius:12px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .hasil>div{display:grid;gap:18px}
 .hasil dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0}
+.ulasan{display:grid;gap:14px;margin-top:8px}.ulasan h3{margin:0;font:400 24px/1.1 var(--judul);color:var(--kuning)}
+.ulasan ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ulasan li{display:flex;gap:12px;padding:14px;border-radius:12px;background:var(--krim);color:var(--tinta)}
+.ulasan svg{flex:none;width:52px;height:52px}.ulasan p{margin-top:4px;font-size:15px;line-height:1.45}
+.ulasan i{font-style:normal;white-space:nowrap;color:#b3240c}.ulasan s{text-decoration:none;opacity:.25}
 .target{margin-top:8px!important;color:var(--kuning);font-weight:700}
 .hasil dt{font-size:14px;opacity:.85}.hasil dd{margin:0;font:400 23px/1.15 var(--judul)}
 
 @media(max-width:640px){
   .judul{grid-template-columns:1fr}.rombongan{order:-1}
-  .cara{grid-template-columns:1fr 1fr;gap:14px}
+  .cara{grid-template-columns:1fr 1fr;gap:28px 22px}
+  .ulasan ul{grid-template-columns:1fr}
   .hasil{grid-template-columns:1fr}.hasil img{max-width:260px;margin:auto}
   header{gap:10px;padding-inline:12px}header b{font-size:18px}.jam b{font-size:23px}
   header{padding-block:max(4px,env(safe-area-inset-top)) 4px}

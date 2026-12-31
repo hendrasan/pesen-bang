@@ -1,6 +1,6 @@
 # Pesen Bang
 
-Game web 2D berjualan sei. Vite + JavaScript biasa, tanpa framework.
+Game web 2D menjaga warung makan. Vite + JavaScript biasa, tanpa framework.
 
     npm install
     cp .env.example .env
